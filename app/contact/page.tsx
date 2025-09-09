@@ -119,7 +119,7 @@ ${formData.name}`
       </section>
 
       {/* Contact Information */}
-      <section className="section-padding bg-white">
+      <section className="section-padding bg-gray-100">
         <div className="container-max">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -128,7 +128,7 @@ ${formData.name}`
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">
               Contact <span className="text-blue-600">Information</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -136,26 +136,48 @@ ${formData.name}`
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {contactInfo.map((info, index) => {
               const Icon = info.icon
+              const isEmail = info.title === 'Email'
+              const isWhatsApp = info.title === 'WhatsApp'
+              const isLocation = info.title === 'Location'
+              
               return (
-                <motion.a
+                <motion.div
                   key={info.title}
-                  href={info.link}
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 text-center group"
+                  className="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center"
                 >
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                  {/* Icon */}
+                  <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Icon className="text-white" size={24} />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{info.title}</h3>
-                  <p className="text-blue-600 font-medium mb-2">{info.value}</p>
-                  <p className="text-gray-600">{info.description}</p>
-                </motion.a>
+                  
+                  {/* Title */}
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{info.title}</h3>
+                  
+                  {/* Value */}
+                  <p className="text-blue-600 font-semibold text-lg mb-4">{info.value}</p>
+                  
+                  {/* Description */}
+                  <p className="text-gray-600 mb-6">{info.description}</p>
+                  
+                  {/* Action Button */}
+                  <a
+                    href={info.link}
+                    className={`inline-block px-6 py-3 rounded-lg font-semibold text-white transition-colors duration-200 ${
+                      isEmail ? 'bg-blue-600 hover:bg-blue-700' :
+                      isWhatsApp ? 'bg-green-600 hover:bg-green-700' :
+                      'bg-gray-600 hover:bg-gray-700'
+                    }`}
+                  >
+                    {isEmail ? 'Send Email' : isWhatsApp ? 'Start Chat' : 'View Location'}
+                  </a>
+                </motion.div>
               )
             })}
           </div>
